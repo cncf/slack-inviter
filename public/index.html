@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join our Slack</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <img
+        class="logo"
+        src="assets/cncf-logo.svg"
+        alt="Cloud Native Computing Foundation"
+        width="220"
+      />
+      <h1>Join the CNCF Slack</h1>
+      <p class="subtitle">
+        Please confirm you've read our community guidelines and we'll take you to the invite.
+      </p>
+
+      <form id="invite-form" novalidate>
+        <label class="checkbox">
+          <input type="checkbox" id="coc" name="coc" required />
+          <span>
+            I have read and agree to the
+            <a
+              href="https://github.com/cncf/foundation/blob/main/code-of-conduct.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >CNCF Code of Conduct</a
+            >.
+          </span>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="slack-guidelines" name="slackGuidelines" required />
+          <span>
+            I have read and agree to the
+            <a
+              href="https://github.com/cncf/foundation/blob/main/policies-guidance/slack-guidelines.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >CNCF Slack Guidelines</a
+            >.
+          </span>
+        </label>
+
+        <button type="submit" id="submit-btn">Join Slack</button>
+      </form>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

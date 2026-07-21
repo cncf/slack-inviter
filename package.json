@@ -1,0 +1,16 @@
+{
+  "name": "slack-inviter",
+  "version": "1.0.0",
+  "description": "A simple form that invites people to our Slack workspace after they accept the CNCF Code of Conduct and Slack guidelines.",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "netlify-cli": "^26.2.0"
+  }
+}
