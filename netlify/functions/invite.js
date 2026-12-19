@@ -1,5 +1,5 @@
 // Netlify serverless function: returns the Slack shared invite link only after
-// the visitor confirms they've read both sets of guidelines.
+// the visitor accepts all required guidelines and affirmations.
 //
 // The invite link is stored in the SLACK_INVITE_LINK environment variable and is
 // never shipped to the browser in page source — it's only returned once the
@@ -33,10 +33,12 @@ exports.handler = async (event) => {
 
   const coc = payload.coc === true;
   const slackGuidelines = payload.slackGuidelines === true;
+  const noProxySoliciting = payload.noProxySoliciting === true;
+  const noAiTraining = payload.noAiTraining === true;
 
-  if (!coc || !slackGuidelines) {
+  if (!coc || !slackGuidelines || !noProxySoliciting || !noAiTraining) {
     return json(400, {
-      error: "You must confirm you've read both guidelines.",
+      error: "You must confirm all required statements.",
     });
   }
 

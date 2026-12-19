@@ -1,6 +1,8 @@
 const form = document.getElementById("invite-form");
 const cocInput = document.getElementById("coc");
 const slackInput = document.getElementById("slack-guidelines");
+const noProxySolicitingInput = document.getElementById("no-proxy-soliciting");
+const noAiTrainingInput = document.getElementById("no-ai-training");
 const submitBtn = document.getElementById("submit-btn");
 const message = document.getElementById("message");
 
@@ -20,8 +22,13 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   setMessage("", "");
 
-  if (!cocInput.checked || !slackInput.checked) {
-    setMessage("Please confirm you've read both guidelines.", "error");
+  if (
+    !cocInput.checked ||
+    !slackInput.checked ||
+    !noProxySolicitingInput.checked ||
+    !noAiTrainingInput.checked
+  ) {
+    setMessage("Please confirm all required statements.", "error");
     return;
   }
 
@@ -35,6 +42,8 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({
         coc: cocInput.checked,
         slackGuidelines: slackInput.checked,
+        noProxySoliciting: noProxySolicitingInput.checked,
+        noAiTraining: noAiTrainingInput.checked,
       }),
     });
 
